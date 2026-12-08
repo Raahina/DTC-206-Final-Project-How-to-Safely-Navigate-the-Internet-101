@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Safely Navigate the Internet 101</title>
+<meta name="claude:search" content="A beginner-friendly school research project website about online privacy and internet safety. Sections cover why privacy matters, who scammers target, common scams, protecting accounts, a safe-or-unsafe quiz, and a works cited list. Cream and soft blue design. Similar to a digital literacy guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* COLOUR MAP
+   Page background #F5EFE6 | Navbar + footer #E8DFCA | Logo #6D94C5 | Headings #354B65
+   Paragraph text #514B43 | Cards #CBDCEB | Buttons #6D94C5 (text #FFFFFF)
+   Hover #CBDCEB | Borders and dividers #CBDCEB */
+:root{
+  --page:#F5EFE6; --bar:#E8DFCA; --logo:#6D94C5; --heading:#354B65; --text:#514B43;
+  --card:#CBDCEB; --btn:#6D94C5; --btn-text:#FFFFFF; --hover:#CBDCEB; --line:#CBDCEB;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:1.125rem;line-height:1.65}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;color:var(--heading);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--heading)}
+:focus-visible{outline:3px solid var(--heading);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--heading);color:var(--page);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+
+header.nav{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:11}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;min-height:68px;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.6rem;color:var(--logo);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo svg{width:28px;height:28px;flex:none}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a.l{color:var(--heading);text-decoration:none;padding:.4rem .8rem;border-radius:999px;font-size:1rem}
+.nav a.l:hover{background:var(--hover)}
+
+.btn,.choices button,.next{font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer;display:inline-block;text-decoration:none;
+  background:var(--btn);color:var(--btn-text);border:2px solid var(--btn);padding:.7rem 1.5rem;border-radius:999px}
+.btn:hover,.choices button:hover:not(:disabled),.next:hover{background:var(--hover);color:var(--heading)}
+.choices button:disabled{cursor:default;opacity:.65}
+
+.hero{padding:4.5rem 0 4rem}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero p.lead{font-size:1.25rem}
+.browser{background:var(--card);border-radius:16px;padding:1rem}
+.browser .q{font-weight:700;color:var(--heading);margin:0 0 .8rem;padding:0 .3rem}
+.browser .row{background:var(--page);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.7rem}
+.browser .row:last-child{margin-bottom:0}
+.url{display:block;font-family:"Courier New",monospace;font-size:1rem;word-break:break-all;margin:.25rem 0;color:var(--heading)}
+.tag{font-weight:700}
+.tag.bad{color:#9A3B2E} .tag.good{color:#2F6B4F}
+.browser small{display:block;font-size:.95rem}
+
+/* sections: heading on the left, content on the right */
+section{padding:4.5rem 0;border-top:2px solid var(--line)}
+section>.wrap{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:start}
+.head{position:sticky;top:calc(92px + env(safe-area-inset-top,0px))}
+.head p{font-size:1rem}
+.body>h3.sub{margin:2rem 0 .4rem}
+.body>h3.sub:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-bottom:1.2rem}
+.card{background:var(--card);border-radius:16px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+.cards .card{margin-bottom:0}
+.card h3.g{margin-top:1.3rem;padding-top:1.3rem;border-top:2px solid var(--page);display:flex;align-items:center;gap:.8rem}
+.num{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--btn);color:var(--btn-text);font-size:1.25rem;font-weight:800;box-shadow:0 0 0 4px var(--page)}
+.card h3.g:first-child{margin-top:0;padding-top:0;border-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{padding-left:1.2rem;margin:0 0 1em}
+.card li{margin-bottom:.4rem}
+
+.quiz{background:var(--page);border:3px solid var(--line);border-radius:16px;padding:1.6rem}
+.qmeta{display:flex;justify-content:space-between;font-size:1rem;margin-bottom:.8rem}
+.scenario{font-size:1.25rem;font-weight:700;color:var(--heading);margin-bottom:1.2rem}
+.choices{display:flex;gap:.8rem;flex-wrap:wrap}
+.feedback{margin:1.2rem 0 0;padding:1rem 1.2rem;border-radius:10px;background:var(--card)}
+.feedback strong{display:block;color:var(--heading)}
+.next{margin-top:1rem}
+
+.cites{padding-left:1.4rem;margin:0 0 1.5rem}
+.cites li{padding:.7rem 0 .7rem .4rem;border-bottom:2px solid var(--line);overflow-wrap:anywhere}
+.cites li:first-child{border-top:2px solid var(--line)}
+
+footer{background:var(--bar);padding:2rem 0;font-size:1rem}
+footer p{margin:0}
+
+@media (max-width:860px){
+  .hero{padding:3rem 0}
+  .hero .grid,section>.wrap{grid-template-columns:1fr;gap:1.5rem}
+  .head{position:static}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13.2 12 15 7-1.8 12-7.5 12-15V7L16 2Z" fill="#6D94C5"/><path d="m10.5 16 4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Internet Safety 101
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="l" href="#privacy">Online privacy</a></li>
+        <li><a class="l" href="#scams">Scams</a></li>
+        <li><a class="l" href="#accounts">Your accounts</a></li>
+        <li><a class="l" href="#quiz">Quiz</a></li>
+        <li><a class="l" href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1>How to Safely Navigate the Internet 101</h1>
+      <p class="lead">How can you develop the knowledge and skills to safely navigate the internet while protecting your personal information and online privacy?</p>
+      <a class="btn" href="#privacy">Start learning</a>
+    </div>
+    <div class="browser" role="img" aria-label="Two web addresses compared. A fake one, mybank-login-verify.com, and the real one, mybank.com.">
+      <p class="q">Which address would you trust?</p>
+      <div class="row">
+        <span class="tag bad">✗ Fake</span>
+        <span class="url">mybank-login-verify.com/update</span>
+        <small>Extra words and a strange ending are a warning sign.</small>
+      </div>
+      <div class="row">
+        <span class="tag good">✓ Real</span>
+        <span class="url">mybank.com</span>
+        <small>When unsure, type the address yourself.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head">
+      <h2>Understanding Online Privacy</h2>
+      <p>What personal information is, why it matters, and who is targeted most.</p>
+    </div>
+    <div class="body">
+      <h3 class="sub">Introduction</h3>
+      <div class="card">
+        <p>The internet is a part of daily life for communication, school, work, and shopping, which can sometimes require sharing personal information. Understanding what information is collected, how it’s collected, and how to control it makes it easier to stay safe online. This website can help you build the knowledge and skills to navigate the internet safely and protect your personal information and privacy.</p>
+      </div>
+      <h3 class="sub">Why it Matters</h3>
+      <div class="card">
+        <p>Navigating the internet unsafely can put your personal information at risk, including financial details, passwords, or other important data. Threats like identity theft, leaked confidential communication, destroyed data, or financial theft, can cause a significant impact on your everyday life, both personally and financially.</p>
+        <p>Everyday habits like reusing passwords, clicking unfamiliar links, or sharing details on social media can expose information, even if it’s not as obvious. Once personal information is shared or stolen, it’s difficult to get back and recovery can take a lot more time and effort than preventing one. Online safety is about gaining control over who sees your information and keeping it safe.</p>
+      </div>
+      <h3 class="sub">Vulnerable Demographics</h3>
+      <div class="card">
+        <p>There are certain demographics that are more frequently targeted due to vulnerabilities, and understanding this can help individuals and businesses protect themselves:</p>
+        <h3 class="g"><span class="num">1</span>Senior Citizens</h3><p>They’re one of the most targeted groups due to some being unfamiliar with technology or having financial stability, which make them more vulnerable.</p>
+        <h3 class="g"><span class="num">2</span>Small Business Owners</h3><p>Can often lack the necessary advanced cybersecurity measures but still have customer data and financial transactions that attackers are drawn to. This is often due to limited budgets in small businesses.</p>
+        <h3 class="g"><span class="num">3</span>Children &amp; Teenagers</h3><p>Many young demographics engage in social media, gaming, or learning platforms but can lack cybersecurity and digital awareness. This makes them vulnerable to scams they might believe to be real or sharing personal information to untrusted sources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scams">
+  <div class="wrap">
+    <div class="head">
+      <h2>Common Internet Scams</h2>
+      <p>How scams work, what they look like, and how to avoid them.</p>
+    </div>
+    <div class="body">
+      <div class="card">
+        <p>The general rule of the internet is: “if it sounds too good to be true, it is.” Internet scams often rely on social engineering, the process of manipulating people into giving up personal/confidential information. Scammers frequently impersonate trusted companies to make their service seem legitimate. Being able to identify these scams will help you freely browse the internet.</p>
+      </div>
+      <h3 class="sub">Common Scams</h3>
+      <div class="card">
+        <h3 class="g"><span class="num">1</span>Phishing Scams</h3><p>The most common internet scam is phishing. This may take the form of a fake email, text or call that appears to be from a trustworthy source. Phishing scams tend to create a sense of urgency to get their victims to act immediately.</p>
+        <h3 class="g"><span class="num">2</span>Romance Scams</h3><p>Scammers try to build a fake relationship with their victim to obtain money or personal information. This can take the form of a request for funds during an emergency, or medical/legal bills.</p>
+        <h3 class="g"><span class="num">3</span>Tech Support Scams</h3><p>The scammer poses as technical or customer support. These operations use convincing website lookalikes and impersonate popular, trusted companies.</p>
+      </div>
+      <div class="card">
+        <h3>The rise of AI</h3>
+        <p>In addition, the rise of AI brought more advanced social engineering scams that can put even experienced internet users at risk. AI can be used to make phishing scams, and create fraudulent voice/video, making it harder to distinguish legitimate communications from scams.</p>
+      </div>
+      <h3 class="sub">How to Avoid Scams</h3>
+      <div class="card">
+        <ul>
+          <li>Be wary of unexpected messages asking for personal information.</li>
+          <li>Avoid clicking on suspicious links or scanning unfamiliar QR Codes.</li>
+          <li>Think before you act. Scammers can pressure you into acting immediately. Slow down and verify if their claims are true.</li>
+          <li>Verify unusual requests for money. Even if it appears to be someone you know, there is a very real possibility that their account is compromised.</li>
+          <li>Never share passwords or verification codes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p>If you are unsure if something is a scam, verify with a trusted third-party. Contact your bank, financial institution, or the organization involved using their official contact information before sharing personal information or sending money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="accounts">
+  <div class="wrap">
+    <div class="head">
+      <h2>Protecting Your Accounts</h2>
+      <p>Good account safety practices and how to protect your data.</p>
+    </div>
+    <div class="body">
+      <div class="card">
+        <h3>Good account habits</h3>
+        <p>Good account habits help prevent hackers and strangers from getting into personal accounts. Keep devices and applications updated. Avoid signing in from unfamiliar devices, and never give passwords or verification codes to anyone else. Check account activity regularly. When using a shared computer, remember to log out. These straightforward steps can reduce the risk of unauthorized access and help protect personal information.</p>
+      </div>
+      <div class="card">
+        <h3>Protecting personal information</h3>
+        <p>People can keep personal information safer by thinking carefully before sharing it online. Home addresses, phone numbers, birth dates, financial details, and personal photographs shouldn’t be shared publicly without considering the risks. Review privacy settings on social media accounts. Users can also limit location sharing and check which information apps collect. Knowing what forms a digital footprint helps people choose safer ways to take part in online activities.</p>
+      </div>
+      <div class="card">
+        <h3>Strong passwords and two-factor authentication</h3>
+        <p>Strong passwords are one of the most important ways to protect online accounts. Users should create long, unique, and difficult-to-guess passwords instead of using personal information, common words, or the same password for multiple accounts. The Cybersecurity and Infrastructure Security Agency (CISA) recommends passwords that are at least 16 characters long and using a password manager to create and store them. Users should also enable two-factor authentication (2FA), which requires an additional verification step when logging in. This provides another layer of protection even if someone discovers their password.</p>
+      </div>
+      <div class="card">
+        <h3>Preventing unauthorized access</h3>
+        <p>To prevent unauthorized access, users should turn on two-factor authentication and choose a separate password for each account. They should avoid suspicious links, which could steal login details. Devices should stay updated. Screen locks or biometric security add protection, and users should watch for logins they don’t recognize. If suspicious activity appears, they should change their password right away and sign out of other devices. Then they should review their account recovery information. These steps can help users regain control of their accounts and prevent further damage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="head">
+      <h2>Good vs. Bad Internet Practices</h2>
+      <p>Test your knowledge. Read each situation and decide if it is safe or unsafe.</p>
+    </div>
+    <div class="body">
+      <div class="quiz" id="quizBox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="head">
+      <h2>Resources &amp; Works Cited</h2>
+      <p>Credible resources and class materials.</p>
+    </div>
+    <div class="body">
+      <h3 class="sub">Understanding online privacy</h3>
+      <ol class="cites">
+        <li>Barclays. “Why Is Internet Safety Important?” <i>Money Confidence</i>, <a href="https://digital.wings.uk.barclays/courses/staying-safe-online/safely-browsing-online/introduction-to-browsing-the-internet-safely/why-is-internet-safety-important/">digital.wings.uk.barclays/courses/staying-safe-online/safely-browsing-online/introduction-to-browsing-the-internet-safely/why-is-internet-safety-important/</a>.</li>
+        <li>“Internet Safety for Students: Practical Cybersecurity Guide.” <i>Cybersecurity Guide</i>, 6 Feb. 2020, <a href="https://cybersecurityguide.org/resources/internet-safety/">cybersecurityguide.org/resources/internet-safety/</a>.</li>
+        <li>“Which Demographics Are Targeted Most by Cybercriminals? Key Insights &amp; Trends.” <i>Cybercrimereport.org</i>, 17 Mar. 2025, <a href="https://cybercrimereport.org/demographics-targeted-by-cybercriminals/">cybercrimereport.org/demographics-targeted-by-cybercriminals/</a>.</li>
+      </ol>
+      <h3 class="sub">Scams</h3>
+      <ol class="cites">
+        <li>“Social Engineering Scams.” <i>INTERPOL</i>, <a href="https://www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams">www.interpol.int/en/Crimes/Financial-crime/Social-engineering-scams</a>.</li>
+        <li>“Tech Support Scams.” <i>Federal Bureau of Investigation</i>, <a href="https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/tech-support-scams">www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/tech-support-scams</a>.</li>
+      </ol>
+      <h3 class="sub">Account safety</h3>
+      <ol class="cites">
+        <li>Cybersecurity and Infrastructure Security Agency. “Secure Our World: 4 Easy Ways to Stay Safe Online.” <i>CISA</i>, <a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf">www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf</a>.</li>
+        <li>Federal Trade Commission. “Protect Your Personal Information From Hackers and Scammers.” <i>Consumer Advice</i>, <a href="https://consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers">consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers</a>.</li>
+        <li>Federal Trade Commission. “Heads Up: Stop. Think. Connect.” <i>Consumer Advice</i>, <a href="https://consumer.ftc.gov/articles/heads-up">consumer.ftc.gov/articles/heads-up</a>.</li>
+        <li>Federal Trade Commission. “Use Two-Factor Authentication To Protect Your Accounts.” <i>Consumer Advice</i>, <a href="https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts">consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts</a>.</li>
+        <li>Federal Trade Commission. “Email or Social Media Hacked? Here’s What to Do.” <i>Consumer Advice</i>, <a href="https://consumer.ftc.gov/consumer-alerts/2024/10/email-or-social-media-hacked-heres-what-do">consumer.ftc.gov/consumer-alerts/2024/10/email-or-social-media-hacked-heres-what-do</a>.</li>
+        <li>National Institute of Standards and Technology. “Digital Identity Guidelines: Authentication and Authenticator Management.” <i>NIST Special Publication 800-63B-4</i>, July 2025, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">pages.nist.gov/800-63-4/sp800-63b.html</a>.</li>
+      </ol>
+      <h3 class="sub">Class materials</h3>
+      <ol class="cites">
+        <li>Ferguson, Andrew Guthrie. “Digital Surveillance Turns Everyday Devices Into Evidence.” <i>IEEE Spectrum</i>, 17 Mar. 2026, <a href="https://spectrum.ieee.org/digital-surveillance">spectrum.ieee.org/digital-surveillance</a>.</li>
+        <li>Zollinger, Adelaide. “‘Refusal Is an Act of Design’: Rethinking Data Ethics.” <i>MIT MAD News</i>, 3 Jan. 2024, <a href="https://design.mit.edu/news/refusal-is-an-act-of-design-rethinking-data-ethics">design.mit.edu/news/refusal-is-an-act-of-design-rethinking-data-ethics</a>.</li>
+        <li><a href="https://www.manifestno.com/">www.manifestno.com</a></li>
+        <li>Bengio, Yoshua. “The Catastrophic Risks of AI and a Safer Path.” <i>TED</i>, <a href="https://www.ted.com/talks/yoshua_bengio_the_catastrophic_risks_of_ai_and_a_safer_path">www.ted.com/talks/yoshua_bengio_the_catastrophic_risks_of_ai_and_a_safer_path</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Group research project by Kayomi Prieto Diaz, Elijah Downing, and Raahina Sheik Syed Ali.</p></div>
+</footer>
+
+<script>
+var Q = [
+  {t:"You get a text saying your package is delayed, with a link to “reschedule.” You tap the link right away.", safe:false,
+   e:"Unsafe. Go to the carrier’s official website or app yourself instead of using a link in an unexpected message."},
+  {t:"You use a different long password for each account and store them in a password manager.", safe:true,
+   e:"Safe. Unique passwords mean one leak can’t unlock your other accounts."},
+  {t:"A friend messages you asking for money urgently, and you send it right away.", safe:false,
+   e:"Unsafe. Their account may be compromised. Contact them another way, such as a phone call, first."},
+  {t:"You turn on two-factor authentication for your email account.", safe:true,
+   e:"Safe. A second step protects you even if someone learns your password."},
+  {t:"You finish using a library computer and close the tab without logging out.", safe:false,
+   e:"Unsafe. Always log out on shared computers so the next person can’t open your account."}
+];
+var i = 0, score = 0, box = document.getElementById("quizBox");
+function show(){
+  if(i >= Q.length){
+    box.innerHTML = '<div class="scenario">You got ' + score + ' of ' + Q.length + ' right.</div><p>Review the sections above, then try again.</p><button class="next" id="again">Play again</button>';
+    document.getElementById("again").onclick = function(){ i = 0; score = 0; show(); };
+    return;
+  }
+  var q = Q[i];
+  box.innerHTML = '<div class="qmeta"><span>Question ' + (i+1) + ' of ' + Q.length + '</span><span>Score: ' + score + '</span></div>' +
+    '<div class="scenario">' + q.t + '</div>' +
+    '<div class="choices"><button data-a="1">Safe</button><button data-a="0">Unsafe</button></div>' +
+    '<div id="fb"></div>';
+  var btns = box.querySelectorAll(".choices button");
+  btns.forEach(function(b){
+    b.onclick = function(){
+      var ok = (b.getAttribute("data-a") === "1") === q.safe;
+      if(ok) score++;
+      btns.forEach(function(x){ x.disabled = true; });
+      document.getElementById("fb").innerHTML = '<div class="feedback"><strong>' + (ok ? "Correct." : "Not quite.") + '</strong>' + q.e + '</div><button class="next" id="nx">' + (i === Q.length-1 ? "See your score" : "Next question") + '</button>';
+      var nx = document.getElementById("nx");
+      nx.onclick = function(){ i++; show(); };
+      nx.focus();
+    };
+  });
+}
+show();
+</script>
+</body>
+</html>
